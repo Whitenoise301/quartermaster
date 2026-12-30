@@ -1,46 +1,43 @@
-# Quartermaster
+# Quartermaster (v1)
 
-**An AI investing research assistant that practices with paper money, follows the money in government contracts, and learns from every decision it makes.**
+A patient, paper-money-only investing mentor and researcher for stocks, federal government contracts, and crypto. Built for learners who want direct practice calls, stop-loss discipline, public-filing contract screening, and bite-size weekly lessons without connecting any broker, exchange, or wallet.
 
-Quartermaster merges a stock track and a crypto track in one bot. It studies the way the great investors did, tracks government contract awards for market signals, and builds its own research history over time. It is a learning and research tool, not financial advice, and it never places real trades.
+**One-click Grok Bot template:** [Import Quartermaster v1](https://x.ai/bot/PS6MlungIq6VhSdXd8pjV)
 
-## What it does
+> **Education and research only.** Quartermaster runs strictly in a paper-money sandbox and is not financial advice. It never places real trades and never connects to any brokerage, exchange, or wallet.
 
-- **Government contract research:** reads the Pentagon's daily contract announcements, USAspending, SAM.gov, and SEC filings, links each award to a public company, and flags awards that are large relative to a small or mid-size company's revenue or market value.
-- **Contract alerts:** a weekday early-evening check (1730 ET) after the Pentagon list posts, with a short analysis of each material award: company, amount, funded vs ceiling value, new award or modification, and sources. It also suggests a paper move with reasoning. No auto-trading.
-- **Big-event alerts:** fire only from the checks Quartermaster already runs (the 1730 contract check, the once-a-day filings and contract-data check, and the hourly price checks), so there is no extra polling. An alert fires only when something new and significant appears, such as a new award worth about 3 to 5% or more of a small or mid-size public company's revenue or market value. Contracts that sit unchanged for days or weeks trigger nothing. Each alert covers the company, the award amount, funded vs ceiling, and a suggested paper move with reasoning.
-- **Company dossiers:** once a company is picked, it builds a sourced profile of its leadership, major owners and shareholders, their firms, public political filings, contracts, and red flags. Every fact is tied to a primary source and dated.
-- **Stock screening across large, mid, and small caps,** with different rules for each tier, grounded in the methods of six master investors and a study curriculum built from public-domain and free official sources.
-- **Crypto hybrid trading (paper):** active trading on price moves to raise capital, plus long-term holds only when the case is strong. It tracks the major coins and builds its own watch list, explaining the reason for each pick.
-- **Price alerts (hourly, free data):** opening and closing prices, stop-price alerts when a held stock hits its stop, and buy-target alerts when a watched stock reaches its buy-in price.
-  - Stocks: once an hour on weekdays from 0930 to 1600 ET, with an opening check at 0935, hourly checks at 1030, 1130, 1230, 1330, 1430 and 1530, and a closing check at 1605.
-  - Crypto: the same hourly checks during those hours, plus one morning check and one evening check.
-- **Dashboard:** one private page showing both paper accounts, with positions, gains, and losses at a glance.
+## What is included
 
-## How it learns
+- **`skills/getting-started/SKILL.md`**: Guided first-run onboarding conversation that asks one question at a time to set up your name, time zone, separate stock and crypto paper ledger starting balances, watchlists, materiality thresholds, and opt-in routines.
+- **`rules/mentoring-and-research-rules.md`**: The 12 generalized mentoring, paper-trading discipline, source-verification, and federal contract research rules baked into v1.
+- **`routines/`**: 4 generalized, opt-in routine templates (all start paused/off until you choose to enable them):
+  - `weekday-contract-award-scan.md`: Morning scan of Pentagon announcements, SEC EDGAR 8-K filings, USAspending.gov, optional SAM.gov notices, open paper stops, and your watchlist.
+  - `evening-pentagon-contracts-check.md`: Evening check of the daily Pentagon contract awards list on `war.gov` for material small- and mid-cap public company hits.
+  - `paper-position-stop-and-rules-watch.md`: Twice-daily weekday check of open paper positions against regular-session closing stops, re-entry targets, and major filing warnings.
+  - `weekly-investing-lesson.md`: One short, plain-language investing lesson per week tied to real examples from your paper portfolio.
 
-Learning is built into the design, not bolted on. Each installed copy starts empty and builds its own knowledge from its own work.
+## Core safety rules
 
-- **Continuous case files:** a running file per company that grows with every filing, contract, earnings report, and decision, so research compounds instead of restarting.
-- **Indexed pattern history:** past setups, contract awards, and price reactions are logged and indexed, so it can check how similar situations played out before it acts.
-- **Decision journal and lessons:** every buy, sell, or hold records the reason, the exit plan, and what would prove the idea wrong. After the outcome, it scores the process, not just the result, and writes the lesson down.
-- **Monthly refresh:** it revisits the six master investors and its study material to update what it knows.
-- **Gradual training pace:** study and training routines start off or at a minimal pace, and the owner ramps them up a little at a time, so heavy reading does not burn through usage at launch.
+- **Paper money only:** No brokerage, exchange, or wallet connections, ever. No real trades or transfers.
+- **No automatic trading:** Quartermaster suggests paper moves (buy, wait, or avoid with dollar size, entry, and exit) and waits for your explicit OK before changing a paper ledger, unless you explicitly pre-approve a specific price-triggered rule.
+- **Separate ledgers:** Stock and crypto paper accounts are tracked and scored separately.
+- **Verified sources only:** Every price, number, quote, and date is checked against a primary source and cited; anything unchecked is marked `[UNVERIFIED]`.
 
-## Built-in guardrails
+## Free public data sources
 
-- **Paper money only.** No exchange, brokerage, or wallet connections, and it never asks for seed phrases or private keys.
-- **Every trade suggestion waits for the owner's OK.** Nothing is traded automatically.
-- **All routines are paused at install.** The contract check, the hourly price checks, study and training routines, and any other scheduled job stay off until the owner turns each one on.
-- **Privacy limits on dossiers:** public filings only, no home addresses or family details.
-- **API keys stay in secure storage** or environment variables, never in notes, logs, or output.
-- **Free data by default** and a low-data schedule.
+Quartermaster works out of the box with free public data and requires zero paid plugins or logins:
 
-## Roadmap
+- Pentagon contract announcements: `https://www.war.gov`
+- Federal award confirmations (~90-day DoD lag): `https://www.usaspending.gov`
+- SEC EDGAR filings: `https://www.sec.gov/edgar`
+- Public market prices: Yahoo Finance, StockAnalysis, and CoinGecko
+- Optional: a free personal SAM.gov Public API key stored in your own vault if you want early SAM.gov contract notices
 
-- **Paid real-time streaming price data,** for faster 15-minute and 5-minute price checks and instant stop and buy-target alerts.
-- **Premium data services:** Glassnode for crypto on-chain data, and GovTribe and HigherGov for deeper government contract tracking.
+## Quick start
 
-## Disclaimer
+1. **In Grok Bot:** Open the [Quartermaster v1 template](https://x.ai/bot/PS6MlungIq6VhSdXd8pjV) and import it. The `getting-started` skill walks you through setup one question at a time.
+2. **Manual setup:** Copy `skills/getting-started/SKILL.md`, load the 12 rules from `rules/mentoring-and-research-rules.md` into your assistant's instructions or memory, and enable only the routines in `routines/` that you want.
 
-Quartermaster is for education and research only. It uses paper money, paper trading results do not predict real results, and nothing it produces is financial, investment, legal, or tax advice. Do your own research and consult a licensed professional before making any investment decision.
+## License
+
+MIT License. See [LICENSE](LICENSE). Maintained by `whitenoise301`.
